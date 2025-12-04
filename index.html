@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Training for Math MT Coach</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #16a085;
+            margin-top: 25px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .prompt-box {
+            background-color: #f8f9fa;
+            border-left: 5px solid #2980b9;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>AI Training for Math MT Coach</h1>
+
+    <h2>Apa yang akan kita lakukan?</h2>
+    <p>Kita akan membuat bahan ajar Matematika SMP-SMA, per orang bertanggung jawab terhadap satu topik.</p>
+    <p>Per orang akan membuat 120 soal lengkap dari soal yang paling mudah sampai yang paling sulit.</p>
+
+    <h2>Bagaimana caranya?</h2>
+    <ul>
+        <li>Kita akan menggunakan google gemini: <a href="https://gemini.google.com" target="_blank">gemini.google.com</a>, pastikan akun gemini kamu sudah plus atau pro.</li>
+        <li>Pertama-tama download dulu file ini di laptop kamu:<br>
+            <a href="https://drive.google.com/file/d/1i9xFiOeF50OoE5flvJB1hghYejT_ymXI/view" target="_blank">https://drive.google.com/file/d/1i9xFiOeF50OoE5flvJB1hghYejT_ymXI/view</a>
+        </li>
+        <li>Kemudian letakkan ini di salah satu tab kamu:<br>
+            <a href="https://dhanardiriansyah-web.github.io/silabus/" target="_blank">https://dhanardiriansyah-web.github.io/silabus/</a>
+        </li>
+    </ul>
+
+    <p>Kemudian gunakan prompt ini:</p>
+
+    <h3>Prompt SMP</h3>
+    <p><i>upload screenshot sesuai topiknya dan template</i></p>
+    <div class="prompt-box">Buatkan saya 120 soal dengan topik, subtopik, dan detail materi seperti yang tertulis di screenshot
+
+soal harus sangat scaffolded, dari yang paling mudah ke yang paling sulit
+
+Jika butuh gambar, gambarkan dengan konsep matematika yang benar
+
+20 soal terakhir merupakan soal selevel ujian masuk SMA unggulan
+
+kelas: (isi kelas dan fase)
+
+Judul dokumen adalah topik
+
+header sebelah kiri: Bank Soal Matematika
+
+header sebelah kanan: Judul Sub topik
+
+Author: (tuliskan nama teman-teman)
+
+gunakan template yang diberikan
+
+Buat kunci jawaban di halaman paling terakhir (tidak perlu pakai pembahasan)
+
+buat dalam bentuk .tex</div>
+
+    <h3>Prompt SMA</h3>
+    <p><i>upload screenshot sesuai topiknya dan template</i></p>
+    <div class="prompt-box">Buatkan saya 120 soal dengan topik, sub topik, dan detail materi seperti yang tertulis di screenshot
+
+soal harus sangat scaffolded, dari yang paling mudah ke yang paling sulit
+
+Jika butuh gambar, gambarkan dengan konsep matematika yang benar
+
+20 soal terakhir merupakan soal selevel SNBT
+
+kelas: (isi kelas dan fase)
+
+Judul dokumen adalah topik
+
+header sebelah kiri: Bank Soal Matematika
+
+header sebelah kanan: Judul Sub topik
+
+Author: (tuliskan nama teman-teman)
+
+gunakan template yang diberikan
+
+Buat kunci jawaban di halaman paling terakhir (tidak perlu pakai pembahasan)
+
+buat dalam bentuk .tex</div>
+
+    <h3>Follow up</h3>
+    <ul>
+        <li>QC ulang semua soal jangan sampai ada kesalahan konsep</li>
+        <li>QC ulang semua kunci jawaban jangan sampai ada kesalahan</li>
+    </ul>
+
+    <h2>Selama pembuatan apakah saya bisa bertanya?</h2>
+    <p>Teman-teman akan dibantu oleh Mentor, yaitu teman-teman MT Coach lain yang sudah berpengalaman menggunakan AI selama 3 minggu terakhir dengan pembagian:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Mentor 1</th>
+                <th>Mentor 2</th>
+                <th>Peserta</th>
+                <th>Room</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Maulana Haidar Ma'shuum</td>
+                <td>Dhanar</td>
+                <td>Dinita Amanah Putri</td>
+                <td rowspan="12"><a href="https://meet.google.com/std-jpvm-pxa" target="_blank">meet.google.com/std-jpvm-pxa</a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Erika Rizki Herdianti</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Genta Maulana Mustofa</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Firdha Dwishafarina Zaenal</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Adrianus Giovanni Seran</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Amelia Dinar Kusumah</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Fitriyatul Mardiyah</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>M. Rizki Fajar Ilhamy</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Setiani Rahma Fauziah</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Afriliany Dian Oetari</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Anisya Ananda Permatasari</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Jonathan Kiat Situngkir</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Noviana Adelita Rahmawan</td>
+                <td rowspan="2"><a href="https://meet.google.com/tmq-sxoz-bzn" target="_blank">meet.google.com/tmq-sxoz-bzn</a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Nisa Tri Yulinda</td>
+            </tr>
+            <tr>
+                <td>Ita Nur Fauziyyah</td>
+                <td>Vian Hafid Suny</td>
+                <td>Desy Eka Puspito Rini</td>
+                <td rowspan="6"><i>(Link same as above group based on context, or grouped together)</i></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Boyke Ramdhani</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Andika Nur Ferianto</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Liviana Maritza</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Nella Cornelya</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Didin Ferdiansyah</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Putri Meilia Asmara</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Odita Ogayasa</td>
+                <td>Yuda Tian Ardiansyah</td>
+                <td>Moch. Raharjo Wicaksono, S.Si</td>
+                <td rowspan="5"><a href="https://meet.google.com/xgg-ssqe-hny" target="_blank">meet.google.com/xgg-ssqe-hny</a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>A.Farhan Mangadi</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Salamah Sulistya Ningrum</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Aulia Meilani</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Ulfa Hidayatul Hasanah</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Shinta Nur Pratiwi Ramadhani</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Rahma Nia Juita</td>
+                <td>Handaru Hitowasono</td>
+                <td>Wisnu Maulana</td>
+                <td rowspan="5"><a href="https://meet.google.com/hwh-dxvx-ppq" target="_blank">meet.google.com/hwh-dxvx-ppq</a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Lutfi Ahabba Diini</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Aisyah Fitri Hidayani Sagala</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Desti Alannora Harahap</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Ervina Dwi Wahyuni</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Muhammad Ali Hanafi</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Amelia Agustin</td>
+                <td>Muhammad Ihsan</td>
+                <td>Sherlly Monalisa</td>
+                <td rowspan="6"><a href="https://meet.google.com/fiw-cfdp-dkv" target="_blank">meet.google.com/fiw-cfdp-dkv</a></td>
+            </tr>
+            <tr>
+                <td>Rahayu</td>
+                <td>Saladin</td>
+                <td>Ferdy Rontos</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Malika Fadlliyana</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Aulia Meilani</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Ulfa Hidayatul Hasanah</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Shinta Nur Pratiwi Ramadhani</td>
+            </tr>
+            <tr>
+                <td>Dian Natalia Lestari</td>
+                <td>Anisa Triagrina</td>
+                <td>Ifda Risma Dwi Arini</td>
+                <td rowspan="5"><a href="https://meet.google.com/irn-jdup-bdr" target="_blank">meet.google.com/irn-jdup-bdr</a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Rizqi Safitri Romadhona Ervani</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Wieke Asriyaturohmah</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Dwi Riana Triastuti</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Mirza Aulia</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>Safira Natania</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Saya dapat bagian mana?</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Kelas</th>
+                <th>Topik</th>
+                <th>PIC</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>7</td><td>Bilangan Real</td><td>Dhanardi Riansyah</td></tr>
+            <tr><td>7</td><td>Pangkat & Akar</td><td>Dhanardi Riansyah</td></tr>
+            <tr><td>7</td><td>Himpunan</td><td>M Dahlan</td></tr>
+            <tr><td>7-8</td><td>Perbandingan (Rasio)</td><td>Ifda Risma Dwi Arini</td></tr>
+            <tr><td>7-8</td><td>Aritmatika Sosial</td><td>Rizqi Safitri Romadhona Ervani</td></tr>
+            <tr><td>8</td><td>Pola Bilangan</td><td>Wieke Asriyaturohmah</td></tr>
+            <tr><td>7-8</td><td>Aljabar Dasar</td><td>Dwi Riana Triastuti</td></tr>
+            <tr><td>7-8</td><td>PLSV & PtLSV</td><td>Mirza Aulia</td></tr>
+            <tr><td>7-8</td><td>SPLDV (Sistem Persamaan Linear Dua Variabel)</td><td>Safira Natania</td></tr>
+            <tr><td>8</td><td>Relasi & Fungsi</td><td>Sherlly Monalisa</td></tr>
+            <tr><td>8</td><td>Persamaan Garis Lurus</td><td>Ferdy Rontos</td></tr>
+            <tr><td>7</td><td>Garis & Sudut</td><td>Malika Fadlliyana</td></tr>
+            <tr><td>8-9</td><td>Pythagoras</td><td>Aulia Meilani</td></tr>
+            <tr><td>8-9</td><td>Lingkaran (Garis Singgung & Sudut)</td><td>Ulfa Hidayatul Hasanah</td></tr>
+            <tr><td>8-9</td><td>Bangun Ruang Sisi Datar</td><td>Shinta Nur Pratiwi Ramadhani</td></tr>
+            <tr><td>8-9</td><td>Bangun Ruang Sisi Lengkung</td><td>Wisnu Maulana</td></tr>
+            <tr><td>9</td><td>Kesebangunan</td><td>Lutfi Ahabba Diini</td></tr>
+            <tr><td>9</td><td>Transformasi Geometri</td><td>Aisyah Fitri Hidayani Sagala</td></tr>
+            <tr><td>9</td><td>Persamaan Kuadrat</td><td>Desti Alannora Harahap</td></tr>
+            <tr><td>9</td><td>Fungsi Kuadrat</td><td>Ervina Dwi Wahyuni</td></tr>
+            <tr><td>9</td><td>Statistika & Peluang (Box Plot & Titik Sampel)</td><td>Muhammad Ali Hanafi</td></tr>
+            <tr><td>10</td><td>Eksponen</td><td>Moch. Raharjo Wicaksono, S.Si</td></tr>
+            <tr><td>10</td><td>Logaritma</td><td>Liviana Maritza</td></tr>
+            <tr><td>10</td><td>Sistem Pertidaksamaan (Linear, Kuadrat, Mutlak)</td><td>Nella Cornelya</td></tr>
+            <tr><td>10</td><td>Fungsi Rasional</td><td>Didin Ferdiansyah</td></tr>
+            <tr><td>10</td><td>Barisan & Deret</td><td>Putri Meilia Asmara</td></tr>
+            <tr><td>10</td><td>Trigonometri Dasar</td><td>Dhanardi Riansyah</td></tr>
+            <tr><td>10</td><td>Vektor R2</td><td>A.Farhan Mangadi</td></tr>
+            <tr><td>10</td><td>Statistika Deskriptif (Bivariat & Scatter Plot)</td><td>Salamah Sulistya Ningrum</td></tr>
+            <tr><td>11</td><td>Induksi Matematika</td><td>Aulia Meilani</td></tr>
+            <tr><td>11</td><td>Program Linear</td><td>Ulfa Hidayatul Hasanah</td></tr>
+            <tr><td>11</td><td>Fungsi Lanjut (Komposisi & Invers)</td><td>Shinta Nur Pratiwi Ramadhani</td></tr>
+            <tr><td>11</td><td>Fungsi & Pemodelan (Piecewise & Tangga)</td><td>M. Rizki Fajar Ilhamy</td></tr>
+            <tr><td>11</td><td>Logika Matematika</td><td>Setiani Rahma Fauziah</td></tr>
+            <tr><td>11</td><td>Matematika Keuangan</td><td>Afriliany Dian Oetari</td></tr>
+            <tr><td>11</td><td>Lingkaran Analitik</td><td>Anisya Ananda Permatasari</td></tr>
+            <tr><td>12</td><td>Kaidah Pencacahan (Counting)</td><td>Jonathan Kiat Situngkir</td></tr>
+            <tr><td>12</td><td>Teori Peluang</td><td>Noviana Adelita Rahmawan</td></tr>
+            <tr><td>12</td><td>Statistika Inferensial (Binomial & Normal)</td><td>Nisa Tri Yulinda</td></tr>
+            <tr><td>11</td><td>Bilangan Kompleks</td><td>Andika Nur Ferianto</td></tr>
+            <tr><td>11-12</td><td>Matematika Diskrit (Teori Graf)</td><td>-</td></tr>
+            <tr><td>11</td><td>Polinomial (Suku Banyak)</td><td>Erika Rizki Herdianti</td></tr>
+            <tr><td>11</td><td>Matriks</td><td>Genta Maulana Mustofa</td></tr>
+            <tr><td>11</td><td>Transformasi Geometri (Matriks)</td><td>Firdha Dwishafarina Zaenal</td></tr>
+            <tr><td>11</td><td>Trigonometri Analitik</td><td>Adrianus Giovanni Seran</td></tr>
+            <tr><td>11</td><td>Irisan Kerucut</td><td>Amelia Dinar Kusumah</td></tr>
+            <tr><td>12</td><td>Vektor R3</td><td>Fitriyatul Mardiyah</td></tr>
+            <tr><td>12</td><td>Limit Fungsi (Aljabar & Trigonometri)</td><td>Dinita Amanah Putri</td></tr>
+            <tr><td>12</td><td>Turunan (Diferensial)</td><td>Desy Eka Puspito Rini</td></tr>
+            <tr><td>12</td><td>Integral</td><td>Boyke Ramdhani</td></tr>
+            <tr><td>12</td><td>Persamaan Diferensial</td><td>-</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Bagaimana cara submitnya?</h2>
+    <p>Letakkan di google form ini: <a href="https://docs.google.com/forms/d/e/1FAIpQLScOiWHz2zjyGiE7b6J7wrSbfQfvd7Wr1CcJpKxuYwyMZ80ObQ/viewform?usp=header" target="_blank">https://docs.google.com/forms/d/e/1FAIpQLScOiWHz2zjyGiE7b6J7wrSbfQfvd7Wr1CcJpKxuYwyMZ80ObQ/viewform?usp=header</a></p>
+
+    <h2>Setelah selesai dibuat apa saya bisa melihat hasil pekerjaan semua teman-teman?</h2>
+    <p>Tentu saja, akses akan diberikan ke seluruh MT Coach di seluruh Indonesia sehingga kita akan punya bank soal sebanyak 120 soal per topik namun akan diberikan setelah training selesai.</p>
+
+</body>
+</html>
